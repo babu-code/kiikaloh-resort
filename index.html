@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kiikaloh Grand Resort (Machakos) – Serenity & Luxury near Machakos</title>
+  <meta name="description" content="Kiikaloh Grand Resort in Machakos: elegant rooms & suites, pool, restaurant, gardens, and thoughtful amenities. Serenity & Luxury near Machakos."/>
+  <meta name="keywords" content="Kiikaloh Grand Resort, Machakos resort, luxury hotel Machakos, rooms and suites, pool, restaurant, events, Kenya resort"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=Great+Vibes&display=swap');
+
+    :root{
+      --deep: #0f172a;         /* deep navy for contrast */
+      --sky: #0ea5e9;          /* calm blue */
+      --leaf: #2e7d61;         /* muted green */
+      --sand: #f5efe6;         /* warm neutral */
+      --stone: #e5e7eb;        /* soft gray */
+      --gold: #d4a373;         /* warm accent */
+    }
+    .font-serif{ font-family: "Playfair Display", serif; }
+    .font-sans{ font-family: "Inter", sans-serif; }
+
+    body{ background: #ffffff; }
+
+    /* Hero background (SVG gradient placeholder; replace with photo later) */
+    .hero-bg{
+      /* background:
+        linear-gradient(130deg, rgba(14,165,233,0.25), rgba(46,125,97,0.25)),
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="%230ea5e9"/><stop offset="1" stop-color="%232e7d61"/></linearGradient></defs><rect width="1920" height="1080" fill="url(%23g)"/><g fill="rgba(255,255,255,0.15)"><circle cx="250" cy="250" r="80"/><circle cx="1620" cy="320" r="60"/><path d="M0,800 C400,720 800,860 1200,820 C1520,790 1720,820 1920,860 L1920,1080 L0,1080 Z"/></g></svg>'); */
+      background-image: url("bg1-edit.jpg");
+      background-repeat: no-repeat;
+      background-size:cover;
+      background-position: center center;
+    }
+    .cursive{
+        font-family:"Snell Roundhand", "monotype corsiva", cursive;
+        font-style:italic;
+        font-size: 80px;
+        color:transparent;
+        -webkit-text-stroke: 1px white;
+    }
+
+    .nav-link{ position: relative; transition: color .25s ease; }
+    .nav-link:hover{ color: var(--leaf); }
+    .nav-link.active{ color: var(--leaf); }
+    .nav-link.active::after{
+      content:""; position:absolute; left:0; right:0; bottom:-6px; height:2px;
+      background: linear-gradient(90deg, var(--leaf), var(--sky));
+    }
+
+    .page-section{ display:none; }
+    .page-section.active{ display:block; }
+
+    .card{
+      background: linear-gradient(145deg, #ffffff, #fafafa);
+      border: 1px solid #eef2f7;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    }
+
+    .hover-lift{ transition: transform .3s ease, box-shadow .3s ease; }
+    .hover-lift:hover{ transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.12); }
+
+    .fade-in{ opacity:0; transform: translateY(24px); transition: all .7s ease; }
+    .fade-in.visible{ opacity:1; transform: translateY(0); }
+
+    .mobile-menu{ transform: translateY(-100%); transition: transform .3s ease; }
+    .mobile-menu.open{ transform: translateY(0); }
+
+    /* .floating-book{
+      background: linear-gradient(90deg, var(--leaf), var(--sky));
+    } */
+
+    /* Accessibility focus */
+    :focus-visible{ outline: 3px dashed var(--leaf); outline-offset: 3px; }
+  </style>
+</head>
+<body class="font-sans text-slate-800">
+  <!-- Sticky Navigation -->
+  <nav class="bg-white/90 backdrop-blur-md shadow-sm fixed w-full top-0 z-50">
+    <div class="max-w-7xl mr-2 px-4 sm:px-6 lg:px-8">
+      <div class="h-20 flex items-center justify-between">
+        <button class="flex items-center space-x-3 mr-auto" onclick="showPage('home')" aria-label="Go to home">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#FD5D04] to-[#FD5D04] flex items-center justify-center mr-3">
+                <i class="fa-solid fa-water text-white text-sm"></i>
+            </div>
+          <div class="text-left">
+            <!-- <div class="text-[13px] font-serif font-bold text-slate-900"> Kiikaloh Grand Resort</div> -->
+            <!-- <div class="text-[11px] text-slate-500">Serenity & Luxury near Machakos</div> -->
+          </div>
+        </button>
+        <div class="hidden lg:flex items-center space-x-8">
+          <button class="nav-link active flex items-center gap-2" onclick="showPage('home')"><i class="fa-solid fa-house"></i><span>Home</span></button>
+          <button class="nav-link flex items-center gap-2" onclick="showPage('about')"><i class="fa-solid fa-circle-info"></i><span>About</span></button>
+          <button class="nav-link flex items-center gap-2" onclick="showPage('rooms')"><i class="fa-solid fa-bed"></i><span>Rooms & Suites</span></button>
+          <button class="nav-link flex items-center gap-2" onclick="showPage('amenities')"><i class="fa-solid fa-spa"></i><span>Amenities</span></button>
+          <button class="nav-link flex items-center gap-2" onclick="showPage('dining')"><i class="fa-solid fa-utensils"></i><span>Dining</span></button>
+          <button class="nav-link flex items-center gap-2" onclick="showPage('gallery')"><i class="fa-solid fa-image"></i><span>Gallery</span></button>
+          <button class="nav-link flex items-center gap-2" onclick="showPage('events')"><i class="fa-solid fa-gift"></i><span>Events / Offers</span></button>
+          <button class="nav-link flex items-center gap-2" onclick="showPage('contact')"><i class="fa-solid fa-envelope-open-text"></i><span>Contact</span></button>
+          <button class="nav-link flex items-center gap-2" onclick="showPage('faq')"><i class="fa-solid fa-circle-question"></i><span>FAQ</span></button>
+        </div>
+
+        <div class="flex items-center gap-3 lg:hidden">
+          <button class="px-3 py-2 rounded-md border border-slate-200 text-slate-700 hover:bg-slate-50" onclick="toggleLang()" aria-label="Toggle language">EN / SW</button>
+          <button class="text-slate-800" aria-label="Open menu" onclick="toggleMobileMenu()">
+            <i class="fa-solid fa-bars text-2xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Mobile Menu (dropdown) -->
+    <div class="mobile-menu absolute top-20 left-0 right-0 bg-white shadow-lg lg:hidden z-40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 grid gap-3">
+        <button class="text-left nav-link" onclick="showPage('home'); toggleMobileMenu()">Home</button>
+        <button class="text-left nav-link" onclick="showPage('about'); toggleMobileMenu()">About</button>
+        <button class="text-left nav-link" onclick="showPage('rooms'); toggleMobileMenu()">Rooms & Suites</button>
+        <button class="text-left nav-link" onclick="showPage('amenities'); toggleMobileMenu()">Amenities</button>
+        <button class="text-left nav-link" onclick="showPage('dining'); toggleMobileMenu()">Dining</button>
+        <button class="text-left nav-link" onclick="showPage('gallery'); toggleMobileMenu()">Gallery</button>
+        <button class="text-left nav-link" onclick="showPage('events'); toggleMobileMenu()">Events / Offers</button>
+        <button class="text-left nav-link" onclick="showPage('contact'); toggleMobileMenu()">Contact</button>
+        <button class="text-left nav-link" onclick="showPage('faq'); toggleMobileMenu()">FAQ</button>
+        <button class="w-full floating-book text-white px-4 py-3 rounded-lg font-semibold" onclick="openBooking(); toggleMobileMenu()">Book Now</button>
+      </div>
+    </div>
+  </nav>
+
+
+<!-- HOME -->
+<main id="home" class="page-section active">
+    <!-- Hero -->
+    <section class="hero-bg min-h-[85vh] flex items-start pt-20">
+      <div class="w-[70vw] h-[70vh] max-w-[80vw] max-h-[70vh] px-6 sm:px-8 lg:px-10 pt-10 pb-8">
+        <div class="text-left   rounded-2xl p-6 shadow-sm">
+          <div class="inline-block bg-white/80 px-4 py-2 rounded-full mb-4 text-sm text-slate-700">Chumvi – Machakos – Kitui Rd</div>
+          <h1 class=" cursive  md:text-6xl   mb-5 leading-tight"> <span class="orange">K</span>iikaloh <span class="orange">G</span>rand <span class="orange">R</span>esort</h1>
+          <p class=" motto text-lg md:text-xl text-slate-700 mb-6">Experience Serenity & Luxury at the best grand resort in Kenya</p>
+          <div class="flex flex-wrap gap-3">
+            <button class=" button floating-book text-white btn-outline-warning px-6 py-3 rounded-lg font-semibold hover:brightness-110 transition " onclick="openBooking()">Book Now</button>    
+            <button class=" button px-6 py-3 rounded-lg border border-slate-300 text-slate-800 hover:bg-white transition" onclick="showPage('rooms')">Explore Rooms</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Highlights -->
+    <section class="py-16 bg-[var(--sand)]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="card p-6 hover-lift fade-in">
+            <div class="w-12 h-12 rounded-xl bg-[#FFE5D8] flex items-center justify-center mb-4">
+              <i class="fa-solid fa-bed" style="color:#FD5D04"></i>
+            </div>
+            <h3 class="text-xl font-semibold text-slate-900 mb-2">Rooms & Suites</h3>
+            <p class="text-slate-600">Tempur-Pedic beds, private patios/balconies, elegant finishes for restful stays.</p>
+          </div>
+          <div class="card p-6 hover-lift fade-in">
+            <div class="w-12 h-12 rounded-xl bg-[#FFD8C2] flex items-center justify-center mb-4">
+              <i class="fa-solid fa-water-ladder" style="color:#FD5D04"></i>
+            </div>
+            <h3 class="text-xl font-semibold text-slate-900 mb-2">Resort Amenities</h3>
+            <p class="text-slate-600">Pools, gardens, restaurant, free WiFi, housekeeping, laundry, and more.</p>
+          </div>
+          <div class="card p-6 hover-lift fade-in">
+            <div class="w-12 h-12 rounded-xl bg-[#FFE5D8] flex items-center justify-center mb-4">
+              <i class="fa-solid fa-utensils" style="color:#FD5D04"></i>
+            </div>
+            <h3 class="text-xl font-semibold text-slate-900 mb-2">Dining & Experiences</h3>
+            <p class="text-slate-600">Continental breakfasts, private dining, curated picnics, and romance packages.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <h2 class="text-4xl font-serif font-bold text-slate-900">Guest Reviews</h2>
+          <p class="text-slate-600">Warm words from happy travelers</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="card p-6 fade-in">
+            <div class="flex text-amber-400 mb-3">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-slate-700 italic mb-4">“Calm, clean, and beautifully designed. The bed was heavenly and breakfast delightful.”</p>
+            <div class="text-sm text-slate-600">— Miriam K.</div>
+          </div>
+          <div class="card p-6 fade-in">
+            <div class="flex text-amber-400 mb-3">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+            </div>
+            <p class="text-slate-700 italic mb-4">“Perfect for a weekend escape near Machakos. Loved the gardens and the pool!”</p>
+            <div class="text-sm text-slate-600">— David N.</div>
+          </div>
+          <div class="card p-6 fade-in">
+            <div class="flex text-amber-400 mb-3">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i>
+            </div>
+            <p class="text-slate-700 italic mb-4">“Staff were so kind. Our private picnic setup was magical.”</p>
+            <div class="text-sm text-slate-600">— Anita & Mark</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ABOUT -->
+  <section id="about" class="page-section pt-20">
+    <div class="py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+          <div class="fade-in">
+            <h2 class="text-4xl font-serif font-bold text-slate-900 mb-4">About Kiikaloh</h2>
+            <p class="text-slate-700 mb-4">Set along the Chumvi – Machakos – Kitui Road, Kiikaloh Grand Resort blends understated luxury with the calm of nature. Designed with soft, natural tones and elegant finishes, every corner invites you to relax.</p>
+            <p class="text-slate-700 mb-6">What sets us apart? Thoughtful details—Tempur-Pedic beds for deep rest, private outdoor spaces, lush gardens, and a warm team that treats you like family.</p>
+            <div class="grid grid-cols-2 gap-3 text-sm">
+              <div class="flex items-center"><i class="fa-solid fa-location-dot text-sky-500 mr-2"></i> Chumvi – Machakos – Kitui Rd</div>
+              <div class="flex items-center"><i class="fa-solid fa-seedling text-emerald-600 mr-2"></i> Tranquil gardens</div>
+              <div class="flex items-center"><i class="fa-solid fa-wifi text-sky-500 mr-2"></i> Free WiFi</div>
+              <div class="flex items-center"><i class="fa-solid fa-broom text-amber-600 mr-2"></i> Daily housekeeping</div>
+            </div>
+          </div>
+          <div class="card p-8 text-center fade-in">
+            <div class="h-56 rounded-xl about from-sky-200 via-sky-300 to-emerald-200 flex items-center justify-center"
+                 aria-label="Resort grounds illustration"></div>
+            <p class="mt-6 text-slate-600">Kiikaloh Grand Resort</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROOMS & SUITES -->
+  <section id="rooms" class="page-section pt-20">
+    <div class="py-16 bg-[var(--sand)]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-4xl font-serif font-bold text-slate-900">Rooms & Suites</h2>
+          <p class="text-slate-600">Rest easy on Tempur-Pedic beds with private patios or balconies</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="card overflow-hidden hover-lift">
+            <div class="h-48 deluxe from-slate-200 to-amber-200 flex items-center justify-center" aria-label="Deluxe Room placeholder">
+              <i class="fa-solid fa-bed text-slate-500 text-4xl"></i>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-semibold mb-2">Deluxe Room</h3>
+              <p class="text-slate-600 mb-4">King Tempur-Pedic bed, garden-view patio, rainfall shower, smart TV.</p>
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-900">$120 <span class="text-sm text-slate-500">/night</span></span>
+                <button class="floating-book text-white px-4 py-2 rounded-md font-semibold hover:brightness-110" onclick="openBooking('Deluxe Room')">Book</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card overflow-hidden hover-lift">
+            <div class="h-48 executive from-amber-200 to-orange-100 flex items-center justify-center" aria-label="Executive Suite placeholder">
+              <i class="fa-solid fa-couch text-slate-500 text-4xl"></i>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-semibold mb-2">Executive Suite</h3>
+              <p class="text-slate-600 mb-4">Separate lounge, balcony, espresso bar, soaking tub, premium linens.</p>
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-900">$180 <span class="text-sm text-slate-500">/night</span></span>
+                <button class="floating-book text-white px-4 py-2 rounded-md font-semibold hover:brightness-110" onclick="openBooking('Executive Suite')">Book</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card overflow-hidden hover-lift">
+            <div class="h-48 family from-amber-100 to-orange-100 flex items-center justify-center" aria-label="Family Suite placeholder">
+              <i class="fa-solid fa-people-roof text-slate-500 text-4xl"></i>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-semibold mb-2">Family Suite</h3>
+              <p class="text-slate-600 mb-4">Two bedrooms, private patio, kitchenette, kids’ amenities, extra storage.</p>
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-900">$220 <span class="text-sm text-slate-500">/night</span></span>
+                <button class="floating-book text-white px-4 py-2 rounded-md font-semibold hover:brightness-110" onclick="openBooking('Family Suite')">Book</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AMENITIES -->
+  <section id="amenities" class="page-section pt-20">
+    <div class="py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-4xl font-serif font-bold text-slate-900">Amenities</h2>
+          <p class="text-slate-600">Everything you need for comfort and ease</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="card p-6">
+            <h3 class="font-semibold text-slate-900 mb-4">Leisure</h3>
+            <ul class="space-y-2 text-slate-700">
+              <li>• Outdoor pool & children’s pool</li>
+              <li>• Peaceful garden and lounging decks</li>
+              <li>• Private patios/balconies</li>
+            </ul>
+          </div>
+          <div class="card p-6">
+            <h3 class="font-semibold text-slate-900 mb-4">Convenience</h3>
+            <ul class="space-y-2 text-slate-700">
+              <li>• Free WiFi</li>
+              <li>• Daily housekeeping</li>
+              <li>• Laundry & dry cleaning</li>
+              <li>• Business centre</li>
+            </ul>
+          </div>
+          <div class="card p-6">
+            <h3 class="font-semibold text-slate-900 mb-4">On-Site Dining</h3>
+            <ul class="space-y-2 text-slate-700">
+              <li>• Restaurant with continental breakfast</li>
+              <li>• Private dining options</li>
+              <li>• Curated picnic experiences</li>
+            </ul>
+          </div>
+        </div>
+        <p class="text-xs text-slate-500 mt-6">Note: Logos like expedia/El Orange mentioned in your notes aren’t shown here to avoid brand usage issues. We can add partner badges if you provide permission and assets.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DINING -->
+  <section id="dining" class="page-section pt-20">
+    <div class="py-16 bg-[var(--sand)]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-4xl font-serif font-bold text-slate-900">Dining</h2>
+          <p class="text-slate-600">Fresh, flavorful, and beautifully presented</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="card p-6 hover-lift">
+            <div class="h-40 rounded-xl bg-gradient-to-br from-amber-200 to-amber-300 mb-4 flex items-center justify-center" aria-label="Breakfast illustration">
+              <!-- <i class="fa-solid fa-mug-hot text-amber-700 text-3xl"></i> -->
+              <img src="https://images.pexels.com/photos/103124/pexels-photo-103124.jpeg" alt="">
+            </div>
+            <h3 class="text-xl font-semibold text-slate-900 mb-2">Continental Breakfast</h3>
+            <p class="text-slate-600">Fresh bakes, fruit, juices, and local touches—served daily.</p>
+          </article>
+          <article class="card p-6 hover-lift">
+            <div class="h-40 rounded-xl bg-gradient-to-br from-emerald-200 to-emerald-300 mb-4 flex items-center justify-center" aria-label="Restaurant illustration">
+              <!-- <i class="fa-solid fa-utensils text-emerald-700 text-3xl"></i> -->
+              <img src="https://images.pexels.com/photos/2291367/pexels-photo-2291367.jpeg" alt="">
+
+            </div>
+            <h3 class="text-xl font-semibold text-slate-900 mb-2">On-Site Restaurant</h3>
+            <p class="text-slate-600">Seasonal menus inspired by local produce and global favorites.</p>
+          </article>
+          <article class="card p-6 hover-lift">
+            <div class="h-40 rounded-xl bg-gradient-to-br from-sky-200 to-sky-300 mb-4 flex items-center justify-center" aria-label="Private dining illustration">
+              <!-- <i class="fa-solid fa-champagne-glasses text-sky-700 text-3xl"></i> -->
+              <img src="https://images.pexels.com/photos/587741/pexels-photo-587741.jpeg" alt="">
+            </div>
+            <h3 class="text-xl font-semibold text-slate-900 mb-2">Private Dining</h3>
+            <p class="text-slate-600">Romance setups, terrace dinners, and intimate celebrations.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="page-section pt-20">
+    <div class="py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-4xl font-serif font-bold text-slate-900">Gallery</h2>
+          <p class="text-slate-600">A glimpse of rooms, gardens, and the pool</p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+          <div class="h-44 rounded-xl bg-gradient-to-br from-slate-200 to-sky-200" aria-label="Pool placeholder"> <img src="https://images.pexels.com/photos/8134808/pexels-photo-8134808.jpeg" alt=""></div>
+          <div class="h-44 rounded-xl bg-gradient-to-br from-emerald-200 to-emerald-300" aria-label="Garden placeholder"><img src="https://images.pexels.com/photos/261105/pexels-photo-261105.jpeg" alt=""></div>
+          <div class="h-44 rounded-xl bg-gradient-to-br from-amber-200 to-sand-300" aria-label="Dining placeholder"><img src="https://images.pexels.com/photos/147640/pexels-photo-147640.jpeg" alt=""></div>
+          <div class="h-44 rounded-xl bg-gradient-to-br from-sky-200 to-sky-300" aria-label="Room placeholder"><img src="https://images.pexels.com/photos/7283/garden.jpg" alt=""></div>
+          <div class="h-44 rounded-xl bg-gradient-to-br from-emerald-100 to-sand-200" aria-label="Lobby placeholder"><img src="https://images.pexels.com/photos/7403839/pexels-photo-7403839.jpeg" alt=""></div>
+          <!-- <div class="h-44 rounded-xl bg-gradient-to-br from-slate-100 to-emerald-100" aria-label="Surrounding environment placeholder"><img style="z-index: 10;" height="200px" src="https://images.pexels.com/photos/941864/pexels-photo-941864.jg" alt=""></div> -->
+        </div>
+        <!-- <p class="text-xs text-slate-500 mt-4">Tip: Share your image URLs and I’ll replace these placeholders with high-res photos and alt text for SEO.</p> -->
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTS / OFFERS -->
+  <section id="events" class="page-section pt-20">
+    <div class="py-16 bg-[var(--sand)]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-4xl font-serif font-bold text-slate-900">Events & Offers</h2>
+          <p class="text-slate-600">From proposals to private picnics—make it unforgettable</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="card p-6 hover-lift">
+            <div class="mb-4 text-rose-600"><i class="fa-solid fa-heart text-2xl"></i></div>
+            <h3 class="text-xl font-semibold">Romance Package</h3>
+            <p class="text-slate-600 mb-4">Decor, dinner for two, sparkling toast, and a surprise treat.</p>
+            <button class="floating-book text-white px-4 py-2 rounded-md font-semibold hover:brightness-110" onclick="alert('Inquiry sent (demo).')">Inquire</button>
+          </div>
+          <div class="card p-6 hover-lift">
+            <div class="mb-4 text-emerald-600"><i class="fa-solid fa-basket-picnic text-2xl"></i></div>
+            <h3 class="text-xl font-semibold">Private Picnic</h3>
+            <p class="text-slate-600 mb-4">Curated basket, cozy setup in the gardens, optional live guitar.</p>
+            <button class="floating-book text-white px-4 py-2 rounded-md font-semibold hover:brightness-110" onclick="alert('Inquiry sent (demo).')">Inquire</button>
+          </div>
+          <div class="card p-6 hover-lift">
+            <div class="mb-4 text-amber-600"><i class="fa-solid fa-percent text-2xl"></i></div>
+            <h3 class="text-xl font-semibold">Seasonal Promotion</h3>
+            <p class="text-slate-600 mb-4">Limited-time savings on suites, breakfast included.</p>
+            <button class="floating-book text-white px-4 py-2 rounded-md font-semibold hover:brightness-110" onclick="openBooking()">Book Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT & BOOKING -->
+  <section id="contact" class="page-section pt-20">
+    <div class="py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-4xl font-serif font-bold text-slate-900">Contact & Booking</h2>
+          <p class="text-slate-600">We’re here to help plan your perfect stay</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+          <!-- Info + Map -->
+          <div>
+            <div class="card p-6 mb-6">
+              <h3 class="text-2xl font-serif font-semibold text-slate-900 mb-4">Get in Touch</h3>
+              <div class="space-y-4 text-slate-700">
+                <div class="flex items-start">
+                  <div class="w-10 h-10 rounded-lg bg-sky-100 text-sky-600 flex items-center justify-center mr-3">
+                    <i class="fa-solid fa-location-dot"></i>
+                  </div>
+                  <div>
+                    <div class="font-semibold">Address</div>
+                    <div>Chumvi – Machakos – Kitui Rd, Machakos, Kenya</div>
+                  </div>
+                </div>
+                <div class="flex items-start">
+                  <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center mr-3">
+                    <i class="fa-solid fa-phone"></i>
+                  </div>
+                  <div>
+                    <div class="font-semibold">Phone</div>
+                    <a href="tel:+254700000000" class="hover:underline">+254 700 000 000</a>
+                  </div>
+                </div>
+                <div class="flex items-start">
+                  <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center mr-3">
+                    <i class="fa-solid fa-envelope"></i>
+                  </div>
+                  <div>
+                    <div class="font-semibold">Email</div>
+                    <a href="mailto:stay@kiikalohresort.com" class="hover:underline">stay@kiikalohresort.com</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Map placeholder -->
+            <div class="card p-6">
+              <div class="h-64 rounded-xl bg-gradient-to-br from-sky-100 to-emerald-100 flex items-center justify-center text-center">
+                <div>
+                  <i class="fa-solid fa-map text-sky-600 text-3xl mb-2"></i>
+                  <p class="font-semibold text-slate-800">Interactive Map</p>
+                  <p class="text-sm text-slate-600">Open location on Google Maps</p>
+                  <button class="mt-3 px-5 py-2 rounded-md border border-slate-300 hover:bg-white" onclick="window.open('https://maps.google.com','_blank')">View on Google Maps</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact form -->
+          <div>
+            <div class="card p-6">
+              <h3 class="text-2xl font-serif font-semibold text-slate-900 mb-4">Send a Message</h3>
+              <form class="grid gap-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <input type="text" required placeholder="First Name *" class="px-4 py-3 border rounded-lg focus:ring-2 focus:ring-emerald-400"/>
+                  <input type="text" required placeholder="Last Name *" class="px-4 py-3 border rounded-lg focus:ring-2 focus:ring-emerald-400"/>
+                </div>
+                <input type="email" required placeholder="Email Address *" class="px-4 py-3 border rounded-lg focus:ring-2 focus:ring-emerald-400"/>
+                <input type="tel" placeholder="Phone Number" class="px-4 py-3 border rounded-lg focus:ring-2 focus:ring-emerald-400"/>
+                <select required class="px-4 py-3 border rounded-lg focus:ring-2 focus:ring-emerald-400">
+                  <option value="">Inquiry Type *</option>
+                  <option>Room Booking</option>
+                  <option>Dining</option>
+                  <option>Events / Offers</option>
+                  <option>Other</option>
+                </select>
+                <textarea rows="5" required placeholder="Message *" class="px-4 py-3 border rounded-lg focus:ring-2 focus:ring-emerald-400"></textarea>
+                <div class="flex items-center gap-2 text-sm">
+                  <input id="newsletter" type="checkbox" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-400">
+                  <label for="newsletter">Subscribe to our newsletter</label>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                  <button type="submit" class="floating-book text-white px-6 py-3 rounded-lg font-semibold hover:brightness-110">Send Message</button>
+                  <button type="button" class="px-6 py-3 rounded-lg border border-slate-300 hover:bg-white" onclick="openBooking()">Book Now</button>
+                </div>
+                <p class="text-xs text-slate-500">We’ll reply within 24 hours. This form is a demo; we’ll set up real delivery on request.</p>
+              </form>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="page-section pt-20">
+    <div class="py-16 bg-[var(--sand)]">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-4xl font-serif font-bold text-slate-900">Frequently Asked Questions</h2>
+          <p class="text-slate-600">Helpful details for a smooth stay</p>
+        </div>
+        <div class="space-y-4">
+          <div class="card">
+            <button class="w-full px-6 py-5 text-left flex items-center justify-between" onclick="toggleAccordion(0)">
+              <span class="font-semibold text-slate-900">What are the check-in and check-out times?</span>
+              <i class="fa-solid fa-chevron-down text-slate-500 transition-transform" id="icon-0"></i>
+            </button>
+            <div class="px-6 pb-5 hidden" id="content-0">
+              <p class="text-slate-600">Check-in from 2:00 PM, check-out by 11:00 AM. Early check-in or late check-out upon availability.</p>
+            </div>
+          </div>
+          <div class="card">
+            <button class="w-full px-6 py-5 text-left flex items-center justify-between" onclick="toggleAccordion(1)">
+              <span class="font-semibold text-slate-900">Is parking available?</span>
+              <i class="fa-solid fa-chevron-down text-slate-500 transition-transform" id="icon-1"></i>
+            </button>
+            <div class="px-6 pb-5 hidden" id="content-1">
+              <p class="text-slate-600">Yes, complimentary on-site parking is available for guests.</p>
+            </div>
+          </div>
+          <div class="card">
+            <button class="w-full px-6 py-5 text-left flex items-center justify-between" onclick="toggleAccordion(2)">
+              <span class="font-semibold text-slate-900">Do you have accessible rooms?</span>
+              <i class="fa-solid fa-chevron-down text-slate-500 transition-transform" id="icon-2"></i>
+            </button>
+            <div class="px-6 pb-5 hidden" id="content-2">
+              <p class="text-slate-600">We offer accessible options; please contact us to confirm availability and specific needs.</p>
+            </div>
+          </div>
+          <div class="card">
+            <button class="w-full px-6 py-5 text-left flex items-center justify-between" onclick="toggleAccordion(3)">
+              <span class="font-semibold text-slate-900">Is WiFi free?</span>
+              <i class="fa-solid fa-chevron-down text-slate-500 transition-transform" id="icon-3"></i>
+            </button>
+            <div class="px-6 pb-5 hidden" id="content-3">
+              <p class="text-slate-600">Yes, complimentary high-speed WiFi is available throughout the resort.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WhatsApp floating -->
+  <div class="fixed bottom-6 left-6 z-50">
+    <button onclick="openWhatsApp()" class="w-12 h-12 rounded-full bg-green-500 hover:bg-green-600 text-white shadow-md flex items-center justify-center group">
+      <i class="fa-brands fa-whatsapp text-xl"></i>
+      <span class="absolute left-14 top-1/2 -translate-y-1/2 bg-slate-900 text-white text-sm px-3 py-1.5 rounded opacity-0 group-hover:opacity-100 transition">Chat on WhatsApp</span>
+    </button>
+  </div>
+
+  <!-- Booking Modal -->
+  <div id="bookingModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-[60] hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+      <div class="p-6 border-b flex items-center justify-between">
+        <h3 class="text-2xl font-serif font-bold text-slate-900" id="bookingTitle">Book Your Stay</h3>
+        <button class="text-slate-500 hover:text-slate-700" aria-label="Close booking" onclick="closeBooking()"><i class="fa-solid fa-xmark text-2xl"></i></button>
+      </div>
+      <div class="p-6">
+        <form class="grid gap-4" id="bookingForm">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="text-sm font-medium">Check-in *</label>
+              <input type="date" required class="mt-1 w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-sky-300"/>
+            </div>
+            <div>
+              <label class="text-sm font-medium">Check-out *</label>
+              <input type="date" required class="mt-1 w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-sky-300"/>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="text-sm font-medium">Adults *</label>
+              <select required class="mt-1 w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-sky-300">
+                <option>1</option><option selected>2</option><option>3</option><option>4</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-sm font-medium">Children</label>
+              <select class="mt-1 w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-sky-300">
+                <option>0</option><option>1</option><option>2</option><option>3</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-sm font-medium">Room *</label>
+              <select id="roomSelect" required class="mt-1 w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-sky-300">
+                <option value="">Select</option>
+                <option>Deluxe Room</option>
+                <option>Executive Suite</option>
+                <option>Family Suite</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <input type="text" required placeholder="First Name *" class="px-4 py-3 border rounded-lg focus:ring-2 focus:ring-sky-300"/>
+            <input type="text" required placeholder="Last Name *" class="px-4 py-3 border rounded-lg focus:ring-2 focus:ring-sky-300"/>
+          </div>
+          <input type="email" required placeholder="Email Address *" class="px-4 py-3 border rounded-lg focus:ring-2 focus:ring-sky-300"/>
+          <input type="tel" required placeholder="Phone Number *" class="px-4 py-3 border rounded-lg focus:ring-2 focus:ring-sky-300"/>
+          <textarea rows="3" placeholder="Special Requests (optional)" class="px-4 py-3 border rounded-lg focus:ring-2 focus:ring-sky-300"></textarea>
+          <div class="flex items-center gap-2 text-sm">
+            <input id="agree" type="checkbox" required class="w-4 h-4 rounded text-sky-600 focus:ring-sky-300">
+            <label for="agree">I agree to the booking policies</label>
+          </div>
+          <div class="pt-2 flex items-center gap-3">
+            <button type="submit" class="floating-book text-white px-6 py-3 rounded-lg font-semibold hover:brightness-110">Confirm Booking</button>
+            <button type="button" class="px-6 py-3 rounded-lg border border-slate-300 hover:bg-white" onclick="closeBooking()">Cancel</button>
+          </div>
+          <p class="text-xs text-slate-500">Instant confirmation (demo). We can connect to your real booking engine on request.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div>
+          <div class="flex items-center mb-4">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#FD5D04] to-[#FD5D04] flex items-center justify-center mr-3">
+              <i class="fa-solid fa-water text-white text-sm"></i>
+            </div>
+            <div class="font-serif font-bold text-slate-900">Kiikaloh Grand Resort</div>
+          </div>
+          <p class="text-slate-600">A calm, elegant escape near Machakos—crafted for comfort and peace.</p>
+          <div class="flex gap-3 mt-4">
+            <a href="#" class="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center hover:bg-slate-200 transition" aria-label="Facebook"><i class="fa-brands fa-facebook-f text-slate-700"></i></a>
+            <a href="#" class="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center hover:bg-slate-200 transition" aria-label="Instagram"><i class="fa-brands fa-instagram text-slate-700"></i></a>
+            <a href="#" class="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center hover:bg-slate-200 transition" aria-label="Twitter"><i class="fa-brands fa-x-twitter text-slate-700"></i></a>
+            <a href="#" class="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center hover:bg-slate-200 transition" aria-label="YouTube"><i class="fa-brands fa-youtube text-slate-700"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-slate-900 mb-4">Quick Links</h4>
+          <ul class="space-y-2 text-slate-700">
+            <li><button class="hover:underline" onclick="showPage('home')">Home</button></li>
+            <li><button class="hover:underline" onclick="showPage('rooms')">Rooms & Suites</button></li>
+            <li><button class="hover:underline" onclick="showPage('amenities')">Amenities</button></li>
+            <li><button class="hover:underline" onclick="showPage('dining')">Dining</button></li>
+            <li><button class="hover:underline" onclick="showPage('events')">Events / Offers</button></li>
+            <li><button class="hover:underline" onclick="openBooking()">Book Now</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-slate-900 mb-4">Policies</h4>
+          <ul class="space-y-2 text-slate-700">
+            <li><a href="#" class="hover:underline">Privacy Policy</a></li>
+            <li><a href="#" class="hover:underline">Terms of Service</a></li>
+            <li><a href="#" class="hover:underline">Cancellation Policy</a></li>
+            <li><a href="#" class="hover:underline">Accessibility</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-slate-900 mb-4">Newsletter</h4>
+          <p class="text-slate-600 mb-3">Get offers and updates.</p>
+          <div class="flex gap-2">
+            <input type="email" placeholder="Your email" class="flex-1 px-4 py-3 border rounded-lg focus:ring-2 focus:ring-emerald-400">
+            <button class="px-4 py-3 rounded-lg floating-book text-white hover:brightness-110" onclick="alert('Subscribed! (demo)')">Join</button>
+          </div>
+        </div>
+      </div>
+      <div class="border-t mt-10 pt-6 text-sm text-slate-500 flex flex-col md:flex-row items-center justify-between">
+        <p>© <span id="year"></span> Kiikaloh Grand Resort. All rights reserved.</p>
+        <div class="flex items-center gap-2">
+          <button class="text-slate-600 hover:text-slate-800" onclick="toggleLang()">EN / SW</button>
+          <span class="text-slate-400">•</span>
+          <span>Designed for speed, accessibility, and calm.</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // SPA Navigation
+    function showPage(id){
+      document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.nav-link').forEach(n=>n.classList.remove('active'));
+      const match = Array.from(document.querySelectorAll('.nav-link')).find(b=>b.textContent.trim().toLowerCase().includes(id.split('-')[0]));
+      if(match) match.classList.add('active');
+      window.scrollTo({top:0, behavior:'smooth'});
+      document.querySelector('.mobile-menu').classList.remove('open');
+    }
+
+    // Mobile menu
+    function toggleMobileMenu(){
+      document.querySelector('.mobile-menu').classList.toggle('open');
+    }
+
+    // Fade-in on scroll
+    function handleScrollAnimations(){
+      document.querySelectorAll('.fade-in').forEach(el=>{
+        const rect = el.getBoundingClientRect();
+        if(rect.top < window.innerHeight - 120) el.classList.add('visible');
+      });
+    }
+    window.addEventListener('scroll', handleScrollAnimations);
+    window.addEventListener('load', handleScrollAnimations);
+
+    // Accordion FAQ
+    function toggleAccordion(i){
+      const c = document.getElementById(`content-${i}`);
+      const icon = document.getElementById(`icon-${i}`);
+      const open = c.classList.contains('hidden') ? false : true;
+      document.querySelectorAll('[id^="content-"]').forEach(x=>x.classList.add('hidden'));
+      document.querySelectorAll('[id^="icon-"]').forEach(x=>x.style.transform = 'rotate(0deg)');
+      if(open){ c.classList.add('hidden'); icon.style.transform = 'rotate(0deg)'; }
+      else { c.classList.remove('hidden'); icon.style.transform = 'rotate(180deg)'; }
+    }
+
+    // Booking modal
+    function openBooking(room){
+      const modal = document.getElementById('bookingModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow='hidden';
+      if(room){ document.getElementById('roomSelect').value = room; document.getElementById('bookingTitle').textContent = `Book: ${room}`; }
+      else { document.getElementById('bookingTitle').textContent = 'Book Your Stay'; }
+    }
+    function closeBooking(){
+      const modal = document.getElementById('bookingModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow='auto';
+    }
+
+    // Forms (demo)
+    document.addEventListener('DOMContentLoaded', ()=>{
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // set min date for date inputs
+      const today = new Date().toISOString().split('T')[0];
+      document.querySelectorAll('input[type="date"]').forEach(i=>i.min=today);
+
+      // generic forms
+      document.querySelectorAll('form').forEach(f=>{
+        f.addEventListener('submit', (e)=>{
+          e.preventDefault();
+          alert('Thank you! Your request has been received. (Demo)');
+          if(f.id==='bookingForm'){ closeBooking(); }
+        });
+      });
+
+      // close booking clicking backdrop
+      document.getElementById('bookingModal').addEventListener('click', (e)=>{
+        if(e.target.id==='bookingModal'){ closeBooking(); }
+      });
+      // Esc to close
+      document.addEventListener('keydown', (e)=>{
+        if(e.key==='Escape'){ closeBooking(); }
+      });
+    });
+
+    // WhatsApp
+    function openWhatsApp(){
+      const phone='254700000000';
+      const msg = encodeURIComponent('Hello Kiikaloh Grand Resort! I would like to inquire about availability.');
+      window.open(`https://wa.me/${phone}?text=${msg}`,'_blank');
+    }
+
+    // Simple EN/SW toggle (demo for a few labels)
+    let lang = 'EN';
+    function toggleLang(){
+      lang = (lang === 'EN') ? 'SW' : 'EN';
+      const title = document.querySelector('title');
+      const heroTag = document.querySelector('#home p.text-xl, #home p.text-2xl');
+      if(lang === 'SW'){
+        title.textContent = 'Kiikaloh Grand Resort (Machakos) – Utulivu na Anasa karibu na Machakos';
+        if(heroTag) heroTag.textContent = 'Utulivu na Anasa karibu na Machakos';
+      } else {
+        title.textContent = 'Kiikaloh Grand Resort (Machakos) – Serenity & Luxury near Machakos';
+        if(heroTag) heroTag.textContent = 'Serenity & Luxury near Machakos';
+      }
+      alert(`Language set to ${lang} (demo)`);
+    }
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97e72ba231df65ed',t:'MTc1Nzc2MTUzNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<style>
+    .cursive{
+        font-family:"Snell Roundhand", "monotype corsiva", cursive;
+        font-style:italic;
+        font-size: 120px;
+        color:transparent;
+        -webkit-text-stroke: 1px white;
+    }
+
+    .motto{
+        color:white;
+        font-size: 1.4em;
+        font-style: oblique;
+    }
+
+    .orange{
+        -webkit-text-stroke-color:#FD5D04;
+        font-weight: bold;
+    }
+    .button{
+        margin-top: 50px;
+        background: #FD5D04;
+        color:white;
+    }
+    .deluxe{
+        background-image: url("deluxe.jpg");
+        background-size: cover;
+        background-position: center center;
+        background-repeat: no-repeat;
+    }
+
+    .executive{
+        background-image: url("deluxe2.jpg");
+        background-size: cover;
+        background-position: center center;
+        background-repeat: no-repeat;
+    }
+    .family{
+        background-image: url("deluxe3.jpg");
+        background-size: cover;
+        background-position: center center;
+        background-repeat: no-repeat;
+    }
+    .about{
+        background-image: url("about.jpg");
+        background-size: cover;
+        background-position: center center;
+        background-repeat: no-repeat;
+    }
+</style>
+
+</html>
